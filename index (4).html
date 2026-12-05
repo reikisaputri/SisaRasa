@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SisaRasa — Makanan Enak, Harga Sisa, Bumi Lega</title>
+<meta name="description" content="SisaRasa: marketplace makanan berlebih dari stan-stan Kantin FEB Undip. Selamatkan makanan, hemat uang, kurangi sampah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF7EC; --cream-2:#FCEBD3; --ink:#1E2A22; --muted:#5F6B63;
+    --green:#1F4D3A; --green-2:#2F6B52; --leaf:#CFE8C9;
+    --tomato:#EE5A36; --tomato-2:#FFDCCF; --mustard:#F4B740; --white:#FFFFFF;
+    --line:#EADBC4; --radius:22px; --shadow:0 18px 40px -22px rgba(31,77,58,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.1;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,select{font:inherit;color:inherit}
+  .wrap{width:min(1180px,92%);margin:0 auto}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--leaf);color:var(--green);font-weight:700;font-size:.85rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;transition:transform .15s,box-shadow .15s,background .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--tomato);color:#fff;box-shadow:0 10px 24px -10px rgba(238,90,54,.8)}
+  .btn-dark{background:var(--green);color:#fff}
+  .btn-ghost{background:#fff;border:2px solid var(--line)}
+  section{padding:90px 0}
+  .eyebrow{font-weight:800;color:var(--tomato);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;margin-bottom:12px}
+  .title{font-size:clamp(2rem,4vw,3rem);margin-bottom:16px}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:640px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,247,236,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:"Fraunces",serif;font-weight:800;font-size:1.5rem;color:var(--green)}
+  .logo-mark{width:38px;height:38px;border-radius:12px;background:var(--tomato);display:grid;place-items:center;font-size:1.2rem;transform:rotate(-8deg)}
+  .nav-links{display:flex;gap:28px;font-weight:600;color:var(--muted)}
+  .nav-links a:hover{color:var(--green)}
+  .nav-cta{display:flex;gap:10px;align-items:center}
+  .cart-btn{position:relative;width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-size:1.2rem}
+  .cart-count{position:absolute;top:-4px;right:-4px;background:var(--tomato);color:#fff;font-size:.72rem;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+
+  /* HERO */
+  .hero{padding:70px 0 90px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);margin:18px 0 20px;color:var(--green)}
+  .hero h1 em{font-style:normal;color:var(--tomato);position:relative;white-space:nowrap}
+  .hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:12px;background:var(--mustard);opacity:.45;z-index:-1;border-radius:6px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 36px}
+  .counters{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:560px}
+  .counter{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+  .counter b{display:block;font-family:"Fraunces",serif;font-size:1.6rem;color:var(--green)}
+  .counter span{font-size:.82rem;color:var(--muted)}
+  .hero-visual{position:relative;height:480px}
+  .blob{position:absolute;inset:20px 0 0 30px;background:var(--green);border-radius:46% 54% 42% 58%/52% 44% 56% 48%;animation:morph 12s ease-in-out infinite}
+  @keyframes morph{50%{border-radius:58% 42% 55% 45%/40% 58% 42% 60%}}
+  .float{position:absolute;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+  .deal-hero{left:10px;top:60px;width:280px;animation:bob 5s ease-in-out infinite}
+  .deal-hero .emoji{height:120px;border-radius:16px;background:linear-gradient(135deg,#FFE3B0,#FFC48A);display:grid;place-items:center;font-size:4rem;margin-bottom:12px}
+  .deal-hero h4{font-size:1.05rem}
+  .price-row{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+  .price-now{font-weight:800;color:var(--tomato);font-size:1.25rem}
+  .price-old{text-decoration:line-through;color:var(--muted);font-size:.9rem}
+  .badge{display:inline-block;background:var(--tomato-2);color:var(--tomato);font-weight:800;font-size:.75rem;padding:4px 10px;border-radius:999px}
+  .stat-float{right:0;top:30px;width:190px;text-align:center;animation:bob 6s ease-in-out infinite .6s}
+  .stat-float b{font-family:"Fraunces",serif;font-size:2.2rem;color:var(--green);display:block}
+  .note-float{right:20px;bottom:40px;width:250px;display:flex;gap:12px;align-items:center;animation:bob 5.5s ease-in-out infinite 1.2s}
+  .note-float .ic{width:44px;height:44px;border-radius:14px;background:var(--leaf);display:grid;place-items:center;font-size:1.4rem;flex:none}
+  @keyframes bob{50%{transform:translateY(-12px)}}
+
+  /* MARQUEE */
+  .marquee{background:var(--green);color:var(--cream);padding:16px 0;overflow:hidden;white-space:nowrap}
+  .marquee-track{display:inline-block;animation:scroll 28s linear infinite;font-weight:700;font-size:1.05rem}
+  .marquee-track span{margin:0 28px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* PROBLEM */
+  .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  .p-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .p-card .big{font-family:"Fraunces",serif;font-size:2.6rem;color:var(--tomato);font-weight:800}
+  .p-card p{color:var(--muted)}
+  .src{font-size:.8rem;color:var(--muted);margin-top:18px}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;counter-reset:s}
+  .step{background:var(--cream-2);border-radius:var(--radius);padding:30px;position:relative}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:26px;width:44px;height:44px;border-radius:50%;background:var(--tomato);color:#fff;font-weight:800;display:grid;place-items:center;font-size:1.1rem}
+  .step .ic{font-size:2.2rem;margin:10px 0}
+  .step h3{font-size:1.35rem;margin-bottom:6px}
+  .step p{color:var(--muted)}
+
+  /* CATALOG */
+  #katalog{background:#fff;border-radius:48px 48px 0 0}
+  .cat-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 14px;align-items:center}
+  .search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:var(--cream);border:2px solid var(--line);border-radius:999px;padding:10px 18px}
+  .search input{border:none;background:none;outline:none;width:100%}
+  .select{background:var(--cream);border:2px solid var(--line);border-radius:999px;padding:10px 16px;outline:none}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .chip{padding:8px 16px;border-radius:999px;border:2px solid var(--line);font-weight:700;font-size:.9rem;background:#fff;transition:.15s}
+  .chip.active{background:var(--green);border-color:var(--green);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .card-img{height:150px;display:grid;place-items:center;font-size:4.2rem;position:relative}
+  .card-img .badge{position:absolute;top:12px;left:12px;background:var(--tomato);color:#fff}
+  .card-img .timer{position:absolute;top:12px;right:12px;background:rgba(30,42,34,.85);color:#fff;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px}
+  .card-img .timer.urgent{background:var(--tomato)}
+  .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .shop{font-size:.82rem;color:var(--muted);font-weight:600}
+  .card h4{font-size:1.08rem}
+  .meta{display:flex;gap:12px;font-size:.8rem;color:var(--muted);margin-top:4px}
+  .stock-bar{height:6px;background:var(--cream-2);border-radius:99px;margin:10px 0 4px;overflow:hidden}
+  .stock-bar i{display:block;height:100%;background:var(--mustard);border-radius:99px}
+  .card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+  .add{background:var(--green);color:#fff;width:42px;height:42px;border-radius:50%;font-size:1.4rem;font-weight:700;display:grid;place-items:center;transition:.15s}
+  .add:hover{background:var(--tomato);transform:rotate(90deg)}
+  .add:disabled{background:#c9c9c9;transform:none;cursor:not-allowed}
+  .empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)}
+  .ai-note{font-size:.85rem;color:var(--green);background:var(--leaf);padding:10px 16px;border-radius:14px;display:inline-flex;gap:8px;align-items:center}
+
+  /* AI RECO */
+  #rekomendasi{background:var(--green);color:var(--cream)}
+  #rekomendasi .title{color:#fff}
+  #rekomendasi .lead{color:#CFE0D6}
+  #rekomendasi .eyebrow{color:var(--mustard)}
+  .reco-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;margin-top:40px;align-items:start}
+  .reco-form{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:20px}
+  .reco-form label{font-weight:700;display:block;margin-bottom:8px}
+  .reco-form input[type=range]{width:100%;accent-color:var(--mustard)}
+  .opt-row{display:flex;gap:8px;flex-wrap:wrap}
+  .opt{padding:8px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.25);font-weight:600;font-size:.9rem}
+  .opt.active{background:var(--mustard);border-color:var(--mustard);color:var(--ink)}
+  .reco-out{display:flex;flex-direction:column;gap:14px}
+  .reco-item{background:#fff;color:var(--ink);border-radius:20px;padding:16px;display:flex;gap:16px;align-items:center;animation:pop .35s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(10px)}}
+  .reco-item .em{width:70px;height:70px;border-radius:16px;display:grid;place-items:center;font-size:2.4rem;flex:none}
+  .reco-item .why{font-size:.82rem;color:var(--muted)}
+  .match{margin-left:auto;text-align:center;flex:none}
+  .match b{font-family:"Fraunces",serif;font-size:1.5rem;color:var(--green);display:block}
+  .match span{font-size:.72rem;color:var(--muted)}
+  .reco-placeholder{border:2px dashed rgba(255,255,255,.3);border-radius:var(--radius);padding:50px;text-align:center;color:#CFE0D6}
+
+  /* MITRA */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  .plan{background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:12px}
+  .plan.hot{border-color:var(--tomato);position:relative;transform:translateY(-10px);box-shadow:var(--shadow)}
+  .plan.hot::before{content:"Paling laris";position:absolute;top:-14px;right:24px;background:var(--tomato);color:#fff;font-weight:800;font-size:.78rem;padding:5px 12px;border-radius:999px}
+  .plan h3{font-size:1.4rem}
+  .plan .cost{font-family:"Fraunces",serif;font-size:2.2rem;color:var(--green);font-weight:800}
+  .plan .cost small{font-family:"Plus Jakarta Sans";font-size:.9rem;color:var(--muted);font-weight:500}
+  .plan ul{list-style:none;display:flex;flex-direction:column;gap:8px;color:var(--muted);flex:1}
+  .plan li::before{content:"✓ ";color:var(--green-2);font-weight:800}
+  .mitra-box{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px;background:var(--cream-2);border-radius:32px;padding:40px}
+  .form{display:grid;gap:14px}
+  .form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field label{font-weight:700;font-size:.88rem;display:block;margin-bottom:6px}
+  .field input,.field select{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;outline:none}
+  .field input:focus,.field select:focus{border-color:var(--green-2)}
+
+  /* REVENUE */
+  #bisnis{background:#fff}
+  .rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;align-items:center}
+  .sliders{display:flex;flex-direction:column;gap:22px}
+  .slider-top{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+  .slider-top span{color:var(--tomato)}
+  .sliders input[type=range]{width:100%;accent-color:var(--tomato)}
+  .rev-card{background:var(--green);color:#fff;border-radius:32px;padding:36px}
+  .rev-card .total{font-family:"Fraunces",serif;font-size:clamp(2.2rem,4vw,3.2rem);color:var(--mustard);margin:6px 0 18px}
+  .rev-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:.95rem}
+  .rev-line:last-child{border:none}
+  .rev-note{font-size:.8rem;color:#CFE0D6;margin-top:14px}
+
+  /* IMPACT + FAQ */
+  .impact{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+  .impact div{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-align:center}
+  .impact b{font-family:"Fraunces",serif;font-size:2.4rem;color:var(--green);display:block}
+  .faq{margin-top:40px;display:flex;flex-direction:column;gap:12px;max-width:820px}
+  details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+  summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+  summary::after{content:"+";font-size:1.3rem;color:var(--tomato)}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:10px;color:var(--muted)}
+
+  footer{background:var(--ink);color:#CBD5CE;padding:50px 0 30px}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}
+  footer .logo{color:#fff}
+  .foot table{border-collapse:collapse;font-size:.9rem}
+  .foot td{padding:4px 12px 4px 0}
+  .copy{border-top:1px solid #34423A;margin-top:30px;padding-top:20px;font-size:.82rem;text-align:center}
+
+  /* DRAWER + MODAL */
+  .overlay{position:fixed;inset:0;background:rgba(30,42,34,.5);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+  .overlay.show{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--cream);z-index:90;transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column}
+  .drawer.show{transform:none}
+  .drawer-head{padding:22px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+  .drawer-body{padding:20px 24px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:12px}
+  .c-item{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px}
+  .c-item .em{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:1.7rem;flex:none}
+  .qty{display:flex;align-items:center;gap:8px;margin-left:auto}
+  .qty button{width:28px;height:28px;border-radius:50%;background:var(--cream-2);font-weight:800}
+  .drawer-foot{padding:20px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+  .sum{display:flex;justify-content:space-between}
+  .sum.save{color:var(--green-2);font-weight:700}
+  .sum.tot{font-size:1.2rem;font-weight:800}
+  .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;background:#fff;border-radius:28px;padding:34px;width:min(440px,92%);z-index:100;transition:.25s;text-align:center}
+  .modal.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+  .code{font-family:"Fraunces",serif;font-size:2.2rem;letter-spacing:.15em;color:var(--tomato);background:var(--tomato-2);border-radius:16px;padding:10px;margin:14px 0}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;z-index:120;transition:.3s}
+  .toast.show{transform:translate(-50%,0)}
+
+  @media (max-width:900px){
+    .nav-links{display:none}
+    .hero-grid,.reco-grid,.mitra-box,.rev-grid,.foot{grid-template-columns:1fr}
+    .hero-visual{height:420px}
+    .problem-grid,.steps,.plans,.impact{grid-template-columns:1fr}
+    .plan.hot{transform:none}
+    .form .row{grid-template-columns:1fr}
+    section{padding:70px 0}
+  }
+  @media (max-width:520px){
+    .counters{grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .counter b{font-size:1.2rem}
+    .deal-hero{width:230px}
+    .stat-float{width:150px}
+    .nav-cta .btn{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="#" class="logo"><span class="logo-mark">🍱</span>SisaRasa</a>
+    <div class="nav-links">
+      <a href="#katalog">Katalog</a>
+      <a href="#rekomendasi">Rekomendasi AI</a>
+      <a href="#mitra">Untuk Mitra</a>
+      <a href="#bisnis">Model Bisnis</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#mitra" class="btn btn-dark">Daftar Mitra</a>
+      <button class="cart-btn" id="openCart" aria-label="Buka keranjang">🛍️<span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">🌱 Gerakan anti-buang makanan di Kantin FEB Undip</span>
+      <h1>Makanan enak, <em>harga sisa.</em> Bumi lega.</h1>
+      <p class="lead">Stan-stan di Kantin FEB sering masih punya makanan layak makan yang belum laku menjelang tutup. Di SisaRasa, kamu bisa membelinya dengan diskon sampai 70%. Perut kenyang, dompet aman, sampah makanan berkurang.</p>
+      <div class="hero-actions">
+        <a href="#katalog" class="btn btn-primary">Cari makanan sekarang →</a>
+        <a href="#rekomendasi" class="btn btn-ghost">✨ Coba rekomendasi AI</a>
+      </div>
+      <div class="counters">
+        <div class="counter"><b id="cPortion">0</b><span>porsi diselamatkan</span></div>
+        <div class="counter"><b id="cKg">0</b><span>kg CO₂e dicegah</span></div>
+        <div class="counter"><b id="cMoney">0</b><span>uang dihemat</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="float deal-hero">
+        <div class="emoji">🍞</div>
+        <span class="badge">Hemat 55%</span>
+        <h4 style="margin-top:8px">Roti Bakar Cokelat Keju</h4>
+        <div class="shop">Stan Snack &amp; Kue · Kantin FEB</div>
+        <div class="price-row"><span class="price-now">Rp5.400</span><span class="price-old">Rp12.000</span></div>
+      </div>
+      <div class="float stat-float"><b>⅓</b><span style="font-size:.85rem;color:var(--muted)">makanan di dunia berakhir terbuang</span></div>
+      <div class="float note-float"><div class="ic">⏰</div><div><b style="font-size:.95rem">Makin malam, makin murah</b><div style="font-size:.8rem;color:var(--muted)">Harga turun otomatis mendekati jam tutup</div></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>🍗 Ayam penyet</span><span>🍲 Soto ayam</span><span>🍜 Mie ayam bakso</span><span>🍛 Nasi rames</span><span>🥗 Pecel</span><span>🥟 Risol mayo</span><span>🍤 Gorengan</span><span>🍞 Roti bakar</span><span>🧋 Es teh jumbo</span><span>🥑 Jus alpukat</span>
+    <span>🍗 Ayam penyet</span><span>🍲 Soto ayam</span><span>🍜 Mie ayam bakso</span><span>🍛 Nasi rames</span><span>🥗 Pecel</span><span>🥟 Risol mayo</span><span>🍤 Gorengan</span><span>🍞 Roti bakar</span><span>🧋 Es teh jumbo</span><span>🥑 Jus alpukat</span>
+  </div>
+</div>
+
+<section id="masalah">
+  <div class="wrap">
+    <div class="eyebrow">Masalahnya</div>
+    <h2 class="title">Makanan layak makan dibuang setiap malam</h2>
+    <p class="lead">Di sisi lain, banyak mahasiswa harus berhemat dan sulit mendapat makanan yang layak dengan harga terjangkau. SisaRasa mempertemukan keduanya.</p>
+    <div class="problem-grid">
+      <div class="p-card"><div class="big">23–48 jt</div><p>ton makanan terbuang per tahun di Indonesia (periode 2000–2019).</p></div>
+      <div class="p-card"><div class="big">115–184</div><p>kg makanan terbuang per orang per tahun di Indonesia.</p></div>
+      <div class="p-card"><div class="big">CO₂ + CH₄</div><p>Sisa makanan yang membusuk di TPA menghasilkan metana, gas rumah kaca yang memperparah perubahan iklim.</p></div>
+    </div>
+    <p class="src">Sumber angka: Kajian Food Loss and Waste di Indonesia, Bappenas (2021).</p>
+  </div>
+</section>
+
+<section id="cara" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Cara kerja</div>
+    <h2 class="title">Tiga langkah, makanan selamat</h2>
+    <div class="steps">
+      <div class="step"><div class="ic">🏪</div><h3>Mitra unggah sisa stok</h3><p>Menjelang tutup, stan kantin mengunggah makanan yang belum laku beserta jam ambil.</p></div>
+      <div class="step"><div class="ic">🤖</div><h3>AI atur harga</h3><p>Diskon naik otomatis mendekati jam tutup, jadi makanan habis terjual sebelum terbuang.</p></div>
+      <div class="step"><div class="ic">🛍️</div><h3>Pesan & ambil</h3><p>Kamu pesan lewat SisaRasa, dapat kode ambil, lalu ambil langsung di toko. Tanpa ongkir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="katalog">
+  <div class="wrap">
+    <div class="cat-head">
+      <div>
+        <div class="eyebrow">Katalog hari ini</div>
+        <h2 class="title">Selamatkan sebelum tutup</h2>
+      </div>
+      <span class="ai-note">🤖 Harga diperbarui otomatis tiap menit oleh Smart Pricing</span>
+    </div>
+    <div class="toolbar">
+      <label class="search">🔎<input id="q" type="search" placeholder="Cari menu atau toko…"></label>
+      <select class="select" id="sort" aria-label="Urutkan">
+        <option value="urgent">Paling mendesak</option>
+        <option value="cheap">Termurah</option>
+        <option value="disc">Diskon terbesar</option>
+        <option value="near">Terdekat</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="rekomendasi">
+  <div class="wrap">
+    <div class="eyebrow">Fitur AI</div>
+    <h2 class="title">Bingung mau makan apa?</h2>
+    <p class="lead">Atur budget, selera, dan jarak. Mesin rekomendasi SisaRasa menilai setiap menu dan memilih tiga yang paling cocok untukmu.</p>
+    <div class="reco-grid">
+      <div class="reco-form">
+        <div>
+          <label>Budget maksimal: <span id="budgetVal">Rp15.000</span></label>
+          <input type="range" id="budget" min="5000" max="30000" step="1000" value="15000">
+        </div>
+        <div>
+          <label>Lagi pengin yang…</label>
+          <div class="opt-row" id="tastes">
+            <button class="opt active" data-v="gurih">Gurih</button>
+            <button class="opt" data-v="manis">Manis</button>
+            <button class="opt" data-v="pedas">Pedas</button>
+            <button class="opt" data-v="sehat">Sehat</button>
+          </div>
+        </div>
+        <div>
+          <label>Seberapa lapar?</label>
+          <div class="opt-row" id="hunger">
+            <button class="opt" data-v="ngemil">Ngemil</button>
+            <button class="opt active" data-v="lapar">Lapar</button>
+            <button class="opt" data-v="banget">Lapar banget</button>
+          </div>
+        </div>
+        <div>
+          <label>Jarak maksimal: <span id="distVal">300 m</span></label>
+          <input type="range" id="dist" min="0.1" max="0.5" step="0.05" value="0.3">
+        </div>
+        <button class="btn btn-primary" id="recoBtn">✨ Rekomendasikan</button>
+      </div>
+      <div class="reco-out" id="recoOut">
+        <div class="reco-placeholder">Hasil rekomendasi akan muncul di sini 🍽️</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mitra">
+  <div class="wrap">
+    <div class="eyebrow">Untuk mitra usaha</div>
+    <h2 class="title">Ubah sisa stok jadi pemasukan</h2>
+    <p class="lead">Gratis untuk mulai. Kamu hanya membayar komisi saat makanan terjual, dan bisa memilih fitur tambahan agar jualan lebih cepat habis.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Basic</h3>
+        <div class="cost">Gratis <small>+ komisi 15%</small></div>
+        <ul><li>Unggah menu tanpa batas</li><li>Kode ambil otomatis</li><li>Smart Pricing AI</li><li>Pencairan dana mingguan</li></ul>
+        <a href="#daftar" class="btn btn-ghost">Mulai gratis</a>
+      </div>
+      <div class="plan hot">
+        <h3>Pro</h3>
+        <div class="cost">Rp49rb <small>/ bulan</small></div>
+        <ul><li>Semua fitur Basic</li><li>Laporan penjualan & makanan terselamatkan</li><li>Notifikasi ke pelanggan setia</li><li>Gratis 1 listing unggulan per minggu</li></ul>
+        <a href="#daftar" class="btn btn-primary">Pilih Pro</a>
+      </div>
+      <div class="plan">
+        <h3>Listing Unggulan</h3>
+        <div class="cost">Rp25rb <small>/ minggu</small></div>
+        <ul><li>Toko tampil paling atas di katalog</li><li>Label “Pilihan SisaRasa”</li><li>Masuk prioritas rekomendasi</li><li>Bisa dibeli kapan saja</li></ul>
+        <a href="#daftar" class="btn btn-ghost">Pasang iklan</a>
+      </div>
+    </div>
+
+    <div class="mitra-box" id="daftar">
+      <div>
+        <h3 style="font-size:1.8rem;margin-bottom:10px">Coba unggah sisa stokmu</h3>
+        <p style="color:var(--muted)">Isi formulir ini, lalu menu kamu langsung muncul di katalog. Ini simulasi untuk demo, jadi data tidak disimpan di server.</p>
+        <div style="margin-top:22px;font-size:3.5rem">🧁🥟🍙</div>
+      </div>
+      <form class="form" id="mitraForm">
+        <div class="row">
+          <div class="field"><label for="fShop">Nama toko</label><input id="fShop" required placeholder="cth. Stan Nasi Kuning"></div>
+          <div class="field"><label for="fMenu">Nama menu</label><input id="fMenu" required placeholder="cth. Nasi Kuning Komplit"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="fPrice">Harga normal (Rp)</label><input id="fPrice" type="number" min="2000" step="500" required placeholder="10000"></div>
+          <div class="field"><label for="fStock">Sisa porsi</label><input id="fStock" type="number" min="1" max="50" required placeholder="5"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="fCat">Kategori</label>
+            <select id="fCat"><option value="nasi">Nasi</option><option value="mie">Mie</option><option value="snack">Snack</option><option value="sehat">Sehat</option><option value="minuman">Minuman</option></select></div>
+          <div class="field"><label for="fClose">Tutup dalam (menit)</label><input id="fClose" type="number" min="10" max="300" value="90" required></div>
+        </div>
+        <button class="btn btn-dark" type="submit">Unggah ke katalog</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="bisnis">
+  <div class="wrap">
+    <div class="eyebrow">Model bisnis</div>
+    <h2 class="title">Bagaimana SisaRasa menghasilkan uang?</h2>
+    <p class="lead">SisaRasa adalah platform perantara. Kita tidak memasak atau menyetok makanan, jadi modalnya kecil. Pemasukan datang dari komisi transaksi, langganan Pro, dan listing unggulan. Geser angka di bawah untuk simulasi.</p>
+    <div class="rev-grid">
+      <div class="sliders">
+        <div><div class="slider-top">Jumlah stan mitra <span id="vM">15</span></div><input type="range" id="sM" min="5" max="200" value="15"></div>
+        <div><div class="slider-top">Porsi terjual / mitra / hari <span id="vP">10</span></div><input type="range" id="sP" min="1" max="40" value="10"></div>
+        <div><div class="slider-top">Harga rata-rata setelah diskon <span id="vH">Rp7.000</span></div><input type="range" id="sH" min="3000" max="20000" step="500" value="7000"></div>
+        <div><div class="slider-top">Komisi <span id="vK">15%</span></div><input type="range" id="sK" min="5" max="25" value="15"></div>
+        <div><div class="slider-top">Mitra berlangganan Pro <span id="vPro">50%</span></div><input type="range" id="sPro" min="0" max="100" step="5" value="50"></div>
+      </div>
+      <div class="rev-card">
+        <div style="font-weight:700;color:#CFE0D6">Estimasi pendapatan per bulan</div>
+        <div class="total" id="rTotal">Rp0</div>
+        <div class="rev-line"><span>Komisi transaksi</span><b id="rKom">Rp0</b></div>
+        <div class="rev-line"><span>Langganan Pro</span><b id="rPro">Rp0</b></div>
+        <div class="rev-line"><span>Listing unggulan (10% mitra × 4 minggu)</span><b id="rAds">Rp0</b></div>
+        <div class="rev-line"><span>Porsi diselamatkan / bulan</span><b id="rPor">0</b></div>
+        <p class="rev-note">Mulai dari Kantin FEB, lalu bisa diperluas ke kantin fakultas lain. Simulasi berdasarkan asumsi, belum dikurangi biaya hosting, payment gateway, dan promosi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">Dampakmu</div>
+    <h2 class="title">Setiap pesanan ada artinya</h2>
+    <div class="impact">
+      <div><b id="iPortion">0</b>porsi kamu selamatkan</div>
+      <div><b id="iCo2">0</b>kg CO₂e kamu cegah</div>
+      <div><b id="iSave">Rp0</b>uang kamu hemat</div>
+    </div>
+    <div class="faq">
+      <details><summary>Apakah makanannya masih layak makan?</summary><p>Ya. Mitra hanya boleh mengunggah makanan yang dibuat hari itu dan masih layak konsumsi. Makanan basi atau sisa piring pelanggan tidak boleh dijual.</p></details>
+      <details><summary>Bagaimana cara bayar dan ambil pesanan?</summary><p>Setelah checkout, kamu mendapat kode ambil dan konfirmasi pembayaran lewat WhatsApp admin. Tunjukkan kode ke kasir toko sebelum jam ambil berakhir.</p></details>
+      <details><summary>Bagaimana Smart Pricing bekerja?</summary><p>Setiap menu punya diskon awal dari mitra. Dalam tiga jam terakhir sebelum tutup, AI menaikkan diskon secara bertahap sampai maksimal 70%, sehingga makanan lebih cepat terjual.</p></details>
+      <details><summary>Berapa biaya untuk mitra?</summary><p>Mendaftar gratis. Mitra membayar komisi 15% hanya dari makanan yang terjual, ditambah fitur opsional seperti paket Pro atau listing unggulan.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo"><span class="logo-mark">🍱</span>SisaRasa</div>
+        <p style="margin-top:12px;max-width:420px">Marketplace makanan berlebih untuk mengurangi food waste di Kantin Fakultas Ekonomika dan Bisnis, Universitas Diponegoro.</p>
+      </div>
+      <table>
+        <tr><td>Mata Kuliah</td><td>: Artificial Intelligence</td></tr>
+        <tr><td>Nama</td><td>: Reiki Dwi Saputri</td></tr>
+        <tr><td>NIM</td><td>: 12010224140082</td></tr>
+        <tr><td>Program Studi</td><td>: Bisnis Digital, Universitas Diponegoro</td></tr>
+      </table>
+    </div>
+    <div class="copy">© 2026 SisaRasa · Prototipe tugas kuliah</div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Keranjang">
+  <div class="drawer-head"><h3 style="font-size:1.4rem">Keranjangmu</h3><button id="closeCart" style="font-size:1.5rem" aria-label="Tutup">✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="sum"><span>Harga normal</span><span id="sNormal">Rp0</span></div>
+    <div class="sum save"><span>Kamu hemat</span><span id="sSave">Rp0</span></div>
+    <div class="sum tot"><span>Total</span><span id="sTotal">Rp0</span></div>
+    <button class="btn btn-primary" id="checkout" style="margin-top:8px">Pesan sekarang</button>
+  </div>
+</aside>
+<div class="modal" id="modal">
+  <div style="font-size:3rem">🎉</div>
+  <h3 style="font-size:1.6rem;margin-top:6px">Pesanan dibuat!</h3>
+  <p style="color:var(--muted)">Tunjukkan kode ini ke kasir saat mengambil pesanan.</p>
+  <div class="code" id="orderCode">SR-0000</div>
+  <p style="font-size:.9rem;color:var(--muted)" id="orderInfo"></p>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap">
+    <a class="btn btn-dark" id="waLink" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>
+    <button class="btn btn-ghost" id="closeModal">Tutup</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Konfigurasi ===== */
+const ADMIN_WA = "6281326325546"; // nomor WhatsApp admin SisaRasa (081326325546)
+const MAX_DISC = 70;              // diskon maksimal Smart Pricing (%)
+const WINDOW = 180;               // Smart Pricing aktif 180 menit sebelum tutup
+const KG_PER_PORTION = 0.35;      // estimasi berat 1 porsi (kg)
+const CO2_PER_KG = 2.5;           // estimasi kg CO2e per kg makanan terbuang
+
+const now = Date.now();
+const min = m => now + m * 60000;
+
+/* ===== Data menu Kantin FEB (jarak dalam km dari gedung kuliah) ===== */
+const items = [
+  {id:1, name:"Nasi Ayam Penyet", shop:"Stan Penyetan", cat:"nasi", price:13000, base:30, stock:6, max:15, close:min(95), tags:["pedas","gurih"], size:3, emoji:"🍗", bg:"#FFD2C2", km:0.2},
+  {id:2, name:"Soto Ayam + Nasi", shop:"Stan Soto Lamongan", cat:"nasi", price:11000, base:30, stock:5, max:12, close:min(140), tags:["gurih"], size:3, emoji:"🍲", bg:"#FFE7A8", km:0.2},
+  {id:3, name:"Mie Ayam Bakso", shop:"Stan Mie Ayam", cat:"mie", price:12000, base:30, stock:4, max:10, close:min(60), tags:["gurih"], size:2, emoji:"🍜", bg:"#FFE0B8", km:0.25},
+  {id:4, name:"Gorengan Campur (isi 5)", shop:"Stan Gorengan", cat:"snack", price:7000, base:40, stock:8, max:12, close:min(40), tags:["gurih"], size:1, emoji:"🍤", bg:"#FCE1B6", km:0.15},
+  {id:5, name:"Nasi Rames Lauk Telur", shop:"Stan Prasmanan", cat:"nasi", price:10000, base:30, stock:7, max:15, close:min(170), tags:["gurih"], size:3, emoji:"🍛", bg:"#FFE7A8", km:0.15},
+  {id:6, name:"Pecel Sayur + Tempe", shop:"Stan Pecel Madiun", cat:"sehat", price:9000, base:35, stock:5, max:10, close:min(75), tags:["sehat","pedas"], size:2, emoji:"🥗", bg:"#D7EFCB", km:0.3},
+  {id:7, name:"Risol Mayo (isi 3)", shop:"Stan Snack & Kue", cat:"snack", price:9000, base:45, stock:10, max:12, close:min(30), tags:["gurih"], size:1, emoji:"🥟", bg:"#FBE3C8", km:0.1},
+  {id:8, name:"Roti Bakar Cokelat Keju", shop:"Stan Snack & Kue", cat:"snack", price:12000, base:40, stock:3, max:6, close:min(110), tags:["manis"], size:1, emoji:"🍞", bg:"#FFE3B0", km:0.1},
+  {id:9, name:"Es Teh Jumbo", shop:"Stan Es & Jus", cat:"minuman", price:5000, base:30, stock:12, max:20, close:min(50), tags:["manis"], size:1, emoji:"🧋", bg:"#E9D8C6", km:0.35},
+  {id:10, name:"Jus Alpukat", shop:"Stan Es & Jus", cat:"minuman", price:10000, base:35, stock:6, max:10, close:min(125), tags:["manis","sehat"], size:1, emoji:"🥑", bg:"#DDEFC4", km:0.35}
+];
+
+const cats = [["semua","Semua"],["nasi","🍛 Nasi"],["mie","🍜 Mie"],["snack","🥟 Snack"],["sehat","🥗 Sehat"],["minuman","🧋 Minuman"]];
+let activeCat = "semua";
+let cart = {};          // {id: qty}
+let impact = {portion:0, money:0};
+
+/* ===== Util ===== */
+const $ = s => document.querySelector(s);
+const rp = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+const minsLeft = it => Math.max(0, (it.close - Date.now()) / 60000);
+
+/* ===== AI 1: Smart Pricing =====
+   Diskon = diskon awal mitra + kenaikan bertahap saat waktu tutup mendekat. */
+function discount(it){
+  const left = minsLeft(it);
+  const progress = Math.min(1, Math.max(0, 1 - left / WINDOW));
+  return Math.round(it.base + (MAX_DISC - it.base) * progress);
+}
+function priceNow(it){
+  return Math.max(1000, Math.round(it.price * (1 - discount(it)/100) / 100) * 100);
+}
+function fmtLeft(it){
+  const m = minsLeft(it);
+  if (m <= 0) return "Tutup";
+  const h = Math.floor(m/60), mm = Math.floor(m%60);
+  return h ? `${h}j ${mm}m lagi` : `${mm}m ${Math.floor((m*60)%60)}d lagi`;
+}
+
+/* ===== Katalog ===== */
+function renderChips(){
+  $("#chips").innerHTML = cats.map(([v,l]) =>
+    `<button class="chip ${v===activeCat?"active":""}" data-v="${v}">${l}</button>`).join("");
+}
+function renderGrid(){
+  const q = $("#q").value.trim().toLowerCase();
+  const sort = $("#sort").value;
+  let list = items.filter(it =>
+    (activeCat==="semua" || it.cat===activeCat) &&
+    (it.name.toLowerCase().includes(q) || it.shop.toLowerCase().includes(q)));
+  const sorters = {
+    urgent:(a,b)=>minsLeft(a)-minsLeft(b),
+    cheap:(a,b)=>priceNow(a)-priceNow(b),
+    disc:(a,b)=>discount(b)-discount(a),
+    near:(a,b)=>a.km-b.km
+  };
+  list.sort(sorters[sort]);
+  if(!list.length){ $("#grid").innerHTML = `<div class="empty">Belum ada menu yang cocok 🥲</div>`; return; }
+  $("#grid").innerHTML = list.map(it => {
+    const closed = minsLeft(it) <= 0 || it.stock <= 0;
+    const urgent = minsLeft(it) < 45;
+    return `<article class="card">
+      <div class="card-img" style="background:${it.bg}">
+        <span class="badge">-${discount(it)}%</span>
+        <span class="timer ${urgent?"urgent":""}" data-timer="${it.id}">⏱ ${fmtLeft(it)}</span>
+        ${it.emoji}
+      </div>
+      <div class="card-body">
+        <div class="shop">${it.shop}</div>
+        <h4>${it.name}</h4>
+        <div class="meta"><span>📍 ${Math.round(it.km*1000)} m · Kantin FEB</span><span>🍽 sisa ${it.stock} porsi</span></div>
+        <div class="stock-bar"><i style="width:${Math.max(6, it.stock/it.max*100)}%"></i></div>
+        <div class="card-foot">
+          <div><div class="price-now">${rp(priceNow(it))}</div><div class="price-old">${rp(it.price)}</div></div>
+          <button class="add" data-add="${it.id}" ${closed?"disabled":""} aria-label="Tambah ${it.name}">+</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+/* ===== Keranjang ===== */
+function addToCart(id){
+  const it = items.find(i=>i.id===id);
+  const inCart = cart[id] || 0;
+  if (inCart >= it.stock){ toast("Stok sudah habis untuk menu ini"); return; }
+  cart[id] = inCart + 1;
+  renderCart();
+  toast(`${it.emoji} ${it.name} masuk keranjang`);
+}
+function changeQty(id, d){
+  const it = items.find(i=>i.id===id);
+  cart[id] = Math.min(it.stock, (cart[id]||0) + d);
+  if (cart[id] <= 0) delete cart[id];
+  renderCart();
+}
+function cartTotals(){
+  let normal=0,total=0,count=0;
+  for (const [id,q] of Object.entries(cart)){
+    const it = items.find(i=>i.id==id);
+    normal += it.price*q; total += priceNow(it)*q; count += q;
+  }
+  return {normal,total,save:normal-total,count};
+}
+function renderCart(){
+  const t = cartTotals();
+  $("#cartCount").textContent = t.count;
+  const ids = Object.keys(cart);
+  $("#cartBody").innerHTML = ids.length ? ids.map(id => {
+    const it = items.find(i=>i.id==id);
+    return `<div class="c-item">
+      <div class="em" style="background:${it.bg}">${it.emoji}</div>
+      <div><b style="font-size:.95rem">${it.name}</b><div class="shop">${it.shop}</div><div style="color:var(--tomato);font-weight:700">${rp(priceNow(it))}</div></div>
+      <div class="qty"><button data-q="${id}" data-d="-1">−</button><b>${cart[id]}</b><button data-q="${id}" data-d="1">+</button></div>
+    </div>`;
+  }).join("") : `<div class="empty">Keranjang masih kosong.<br>Yuk selamatkan makanan pertamamu 🍱</div>`;
+  $("#sNormal").textContent = rp(t.normal);
+  $("#sSave").textContent = "− " + rp(t.save);
+  $("#sTotal").textContent = rp(t.total);
+  $("#checkout").disabled = !t.count;
+  $("#checkout").style.opacity = t.count ? 1 : .5;
+}
+function checkout(){
+  const t = cartTotals();
+  if (!t.count) return;
+  const code = "SR-" + Math.floor(1000 + Math.random()*9000);
+  const lines = Object.entries(cart).map(([id,q]) => {
+    const it = items.find(i=>i.id==id);
+    it.stock -= q;
+    return `- ${q}x ${it.name} (${it.shop}) @ ${rp(priceNow(it))}`;
+  });
+  impact.portion += t.count; impact.money += t.save;
+  const msg = `Halo SisaRasa, saya mau konfirmasi pesanan ${code}:\n${lines.join("\n")}\nTotal: ${rp(t.total)}`;
+  $("#waLink").href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg)}`;
+  $("#orderCode").textContent = code;
+  $("#orderInfo").textContent = `${t.count} porsi · total ${rp(t.total)} · kamu hemat ${rp(t.save)}`;
+  cart = {};
+  renderCart(); renderGrid(); renderImpact();
+  closeDrawer();
+  $("#modal").classList.add("show"); $("#overlay").classList.add("show");
+}
+
+/* ===== Dampak ===== */
+function animateNum(el, to, fmt){
+  const from = Number(el.dataset.v || 0); el.dataset.v = to;
+  const start = performance.now(), dur = 900;
+  const step = t => {
+    const p = Math.min(1,(t-start)/dur), v = from + (to-from)*(1-Math.pow(1-p,3));
+    el.textContent = fmt(v);
+    if (p<1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function renderImpact(){
+  const co2 = impact.portion * KG_PER_PORTION * CO2_PER_KG;
+  animateNum($("#iPortion"), impact.portion, v=>Math.round(v));
+  animateNum($("#iCo2"), co2, v=>v.toFixed(1).replace(".",","));
+  animateNum($("#iSave"), impact.money, v=>rp(v));
+  // angka komunitas di hero = data awal + pesanan pengunjung ini
+  const basePortion = 1284 + impact.portion;
+  animateNum($("#cPortion"), basePortion, v=>Math.round(v).toLocaleString("id-ID"));
+  animateNum($("#cKg"), basePortion*KG_PER_PORTION*CO2_PER_KG, v=>Math.round(v).toLocaleString("id-ID"));
+  animateNum($("#cMoney"), 9.6 + impact.money/1e6, v=>"Rp" + v.toFixed(1).replace(".",",") + "jt");
+}
+
+/* ===== AI 2: Rekomendasi Menu =====
+   Skor tiap menu dari kecocokan selera, budget, porsi, jarak, dan diskon. */
+let taste = "gurih", hunger = "lapar";
+function recommend(){
+  const budget = Number($("#budget").value);
+  const maxKm = Number($("#dist").value);
+  const wantSize = {ngemil:1, lapar:2, banget:3}[hunger];
+  const scored = items.filter(it => minsLeft(it) > 0 && it.stock > 0).map(it => {
+    const p = priceNow(it);
+    let s = 0;
+    if (it.tags.includes(taste)) s += 40;
+    if (p <= budget) s += 25; else s -= Math.min(30, (p-budget)/500);
+    s += 20 - Math.abs(it.size - wantSize) * 10;
+    if (it.km <= maxKm) s += 10 * (1 - it.km/maxKm) + 5; else s -= 25;
+    s += discount(it) / 10;
+    return {it, p, score: Math.max(0, Math.min(99, Math.round(s)))};
+  }).sort((a,b)=>b.score-a.score).slice(0,3);
+
+  $("#recoOut").innerHTML = scored.length ? scored.map(({it,p,score}) => `
+    <div class="reco-item">
+      <div class="em" style="background:${it.bg}">${it.emoji}</div>
+      <div>
+        <b>${it.name}</b>
+        <div class="shop">${it.shop} · ${Math.round(it.km*1000)} m</div>
+        <div style="color:var(--tomato);font-weight:800">${rp(p)} <span class="price-old">${rp(it.price)}</span></div>
+        <div class="why"></div>
+      </div>
+      <div class="match"><b>${score}%</b><span>cocok</span><br><button class="add" data-add="${it.id}" style="margin-top:6px;width:36px;height:36px;font-size:1.1rem">+</button></div>
+    </div>`).join("") : `<div class="reco-placeholder">Tidak ada menu yang masih buka 😔</div>`;
+
+  // isi alasan setelah render (lebih rapi)
+  const whyEls = $("#recoOut").querySelectorAll(".why");
+  scored.forEach((r,i) => {
+    const reasons = [];
+    if (r.it.tags.includes(taste)) reasons.push(`sesuai selera ${taste}`);
+    if (r.p <= Number($("#budget").value)) reasons.push("masuk budget");
+    if (r.it.size === wantSize) reasons.push("porsinya pas");
+    if (r.it.km <= 0.15) reasons.push("paling dekat dari kelas");
+    if (discount(r.it) >= 55) reasons.push(`diskon ${discount(r.it)}%`);
+    whyEls[i].textContent = reasons.length ? "Cocok karena " + reasons.join(", ") : "Pilihan terdekat yang masih tersedia";
+  });
+}
+
+/* ===== Simulasi pendapatan ===== */
+function revenue(){
+  const M = +$("#sM").value, P = +$("#sP").value, H = +$("#sH").value, K = +$("#sK").value, Pro = +$("#sPro").value;
+  $("#vM").textContent = M; $("#vP").textContent = P; $("#vH").textContent = rp(H); $("#vK").textContent = K+"%"; $("#vPro").textContent = Pro+"%";
+  const portions = M * P * 30;
+  const kom = portions * H * K/100;
+  const pro = Math.round(M * Pro/100) * 49000;
+  const ads = Math.round(M * 0.1) * 4 * 25000;
+  $("#rKom").textContent = rp(kom); $("#rPro").textContent = rp(pro); $("#rAds").textContent = rp(ads);
+  $("#rPor").textContent = portions.toLocaleString("id-ID");
+  $("#rTotal").textContent = rp(kom + pro + ads);
+}
+
+/* ===== Form mitra ===== */
+const palette = {nasi:["🍛","#FFE7A8"], mie:["🍜","#FFE0B8"], snack:["🥟","#FBE3C8"], sehat:["🥗","#D7EFCB"], minuman:["🥤","#D9ECF7"]};
+$("#mitraForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const cat = $("#fCat").value, stock = +$("#fStock").value;
+  items.push({
+    id: Date.now(), name: $("#fMenu").value.trim(), shop: $("#fShop").value.trim(), cat,
+    price: +$("#fPrice").value, base: 30, stock, max: stock, close: Date.now() + (+$("#fClose").value)*60000,
+    tags: cat==="sehat" ? ["sehat"] : cat==="minuman" ? ["manis"] : ["gurih"],
+    size: cat==="snack"||cat==="minuman" ? 1 : 3, emoji: palette[cat][0], bg: palette[cat][1], km: 0.2
+  });
+  e.target.reset(); $("#fClose").value = 90;
+  activeCat = "semua"; renderChips(); renderGrid();
+  toast("✅ Menu berhasil diunggah ke katalog");
+  document.getElementById("katalog").scrollIntoView({behavior:"smooth"});
+});
+
+/* ===== UI ===== */
+function openDrawer(){ $("#drawer").classList.add("show"); $("#overlay").classList.add("show"); }
+function closeDrawer(){ $("#drawer").classList.remove("show"); if(!$("#modal").classList.contains("show")) $("#overlay").classList.remove("show"); }
+function closeModal(){ $("#modal").classList.remove("show"); $("#overlay").classList.remove("show"); }
+let toastT;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2200); }
+
+document.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]"); if (add) addToCart(Number(add.dataset.add));
+  const chip = e.target.closest(".chip"); if (chip){ activeCat = chip.dataset.v; renderChips(); renderGrid(); }
+  const q = e.target.closest("[data-q]"); if (q) changeQty(Number(q.dataset.q), Number(q.dataset.d));
+  const t = e.target.closest("#tastes .opt"); if (t){ taste=t.dataset.v; document.querySelectorAll("#tastes .opt").forEach(o=>o.classList.toggle("active",o===t)); }
+  const h = e.target.closest("#hunger .opt"); if (h){ hunger=h.dataset.v; document.querySelectorAll("#hunger .opt").forEach(o=>o.classList.toggle("active",o===h)); }
+});
+$("#q").addEventListener("input", renderGrid);
+$("#sort").addEventListener("change", renderGrid);
+$("#openCart").addEventListener("click", openDrawer);
+$("#closeCart").addEventListener("click", closeDrawer);
+$("#overlay").addEventListener("click", () => { closeDrawer(); closeModal(); });
+$("#closeModal").addEventListener("click", closeModal);
+$("#checkout").addEventListener("click", checkout);
+$("#recoBtn").addEventListener("click", recommend);
+$("#budget").addEventListener("input", e => $("#budgetVal").textContent = rp(e.target.value));
+$("#dist").addEventListener("input", e => $("#distVal").textContent = Math.round(e.target.value*1000) + " m");
+["#sM","#sP","#sH","#sK","#sPro"].forEach(s => $(s).addEventListener("input", revenue));
+
+// timer: perbarui hitung mundur tiap detik, harga & urutan tiap menit
+setInterval(() => {
+  items.forEach(it => { const el = document.querySelector(`[data-timer="${it.id}"]`); if (el) el.textContent = "⏱ " + fmtLeft(it); });
+}, 1000);
+setInterval(() => { renderGrid(); renderCart(); }, 60000);
+
+renderChips(); renderGrid(); renderCart(); renderImpact(); revenue();
+</script>
+</body>
+</html>
